@@ -1,0 +1,11 @@
+# Build output
+out/
+
+# Visual Studio files
+.vs/
+
+# CMake
+CMakeCache.txt
+CMakeSettings.json
+CMakeFiles/
+cmake-build-*/
