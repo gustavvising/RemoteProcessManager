@@ -1,14 +1,26 @@
+#include <cstdlib>
 #include <iostream>
-#include <windows.h>
-#include <tlhelp32.h>
+
 #include "process/ProcessManager.h"
+#include "network/WebSocketClient.h"
 
-int main()
-{
-	ProcessHandler processHandler;
+int main() {
+    try {
+        ProcessManager processManager;
+        processManager.updateProcessList();
 
-    processHandler.updateProcessList();
-	processHandler.printProcessList();
+        WebSocketClient client("config.yaml");
+        client.connect();
+        client.send("test");
+        client.run();
 
-	return EXIT_SUCCESS;
+        return EXIT_SUCCESS;
+    }
+    catch (const std::exception& e) {
+        std::cerr << "RpmAgent error: "
+            << e.what()
+            << std::endl;
+
+        return EXIT_FAILURE;
+    }
 }

@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "Process.h"
 
-class ProcessHandler {
+class ProcessManager {
 private:
     std::vector<std::unique_ptr<Process>> processList;
 

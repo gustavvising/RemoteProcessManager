@@ -5,7 +5,7 @@
 #include "ProcessManager.h"
 #include "Process.h"
 
-bool ProcessHandler::updateProcessList() {
+bool ProcessManager::updateProcessList() {
     DWORD dwFlags = TH32CS_SNAPPROCESS;
     DWORD th32ProcessID = 0;
     HANDLE hSnapshot = CreateToolhelp32Snapshot(dwFlags, th32ProcessID);
@@ -36,14 +36,14 @@ bool ProcessHandler::updateProcessList() {
     return true;
 }
 
-void ProcessHandler::printProcessList() {
+void ProcessManager::printProcessList() {
     for (const auto& process : processList) {
         std::wcout << "Name: " << process->getName()
                    << " Pid: " << process->getPid() << std::endl;
     }
 }
 
-bool ProcessHandler::killProcessByPid(DWORD pid) {
+bool ProcessManager::killProcessByPid(DWORD pid) {
     HANDLE hProcess = OpenProcess(PROCESS_TERMINATE, FALSE, pid);
 
     if (hProcess == NULL) {
@@ -97,10 +97,10 @@ bool setProcessStateByPid(DWORD pid, bool resume) {
     return true;
 }
 
-bool ProcessHandler::suspendProcess(DWORD pid) {
+bool ProcessManager::suspendProcess(DWORD pid) {
     return setProcessStateByPid(pid, false);
 }
 
-bool ProcessHandler::resumeProcess(DWORD pid) {
+bool ProcessManager::resumeProcess(DWORD pid) {
     return setProcessStateByPid(pid, true);
 }

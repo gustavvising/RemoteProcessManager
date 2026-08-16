@@ -1,0 +1,7 @@
+server:
+  host: localhost
+  port: 8080
+  path: /wss
+
+tls:
+  ca_file: certs/ca.crt

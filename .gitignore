@@ -1,4 +1,5 @@
 # Build output
+agent/build/
 out/
 
 # CMake
@@ -6,6 +7,10 @@ CMakeCache.txt
 CMakeSettings.json
 CMakeFiles/
 cmake-build-*/
+
+# Certs
+*.crt
+*.key
 
 # Logs
 logs
