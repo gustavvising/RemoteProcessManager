@@ -36,6 +36,10 @@ bool ProcessManager::updateProcessList() {
     return true;
 }
 
+std::vector<std::unique_ptr<Process>>* ProcessManager::getProcessList() {
+    return &processList;
+}
+
 void ProcessManager::printProcessList() {
     for (const auto& process : processList) {
         std::wcout << "Name: " << process->getName()

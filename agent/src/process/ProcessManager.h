@@ -16,4 +16,5 @@ public:
     bool suspendProcess(DWORD pid);
     bool resumeProcess(DWORD pid);
     void printProcessList();
+    std::vector<std::unique_ptr<Process>>* getProcessList();
 };
