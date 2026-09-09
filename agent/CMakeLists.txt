@@ -13,6 +13,7 @@ add_executable(RpmAgent
     src/main.cpp
     src/process/ProcessManager.cpp
     src/network/WebSocketClient.cpp
+	src/utils/StringUtils.cpp
 )
 
 target_include_directories(RpmAgent

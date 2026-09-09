@@ -36,8 +36,8 @@ bool ProcessManager::updateProcessList() {
     return true;
 }
 
-std::vector<std::unique_ptr<Process>>* ProcessManager::getProcessList() {
-    return &processList;
+const std::vector<std::unique_ptr<Process>>& ProcessManager::getProcessList() const {
+    return processList;
 }
 
 void ProcessManager::printProcessList() {
