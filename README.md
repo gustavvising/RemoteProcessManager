@@ -1,6 +1,6 @@
 # RemoteProcessManager
 
-A Windows remote process management tool with a client-server architecture and a web-based graphical dashboard for monitoring and handling system processes.
+A Windows remote process management program with a client-server architecture and a web-based graphical dashboard for monitoring and handling system processes.
 
 ⚠️ Under development
 
