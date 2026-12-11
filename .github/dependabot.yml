@@ -1,0 +1,54 @@
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Stockholm"
+    commit-message:
+      prefix: "deps(server)"
+    labels:
+      - "dependencies"
+      - "go"
+
+  - package-ecosystem: "npm"
+    directory: "/dashboard"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Stockholm"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "deps(dashboard)"
+    labels:
+      - "dependencies"
+      - "javascript"
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      vite:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+      dev-tooling:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "vcpkg"
+    directory: "/agent"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Stockholm"
+    commit-message:
+      prefix: "deps(agent)"
+    labels:
+      - "dependencies"
+      - "c++"
