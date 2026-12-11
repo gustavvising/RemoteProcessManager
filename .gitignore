@@ -2,6 +2,10 @@
 agent/build/
 out/
 
+# Go build output
+server/server
+server/*.exe
+
 # CMake
 CMakeCache.txt
 CMakeSettings.json
@@ -11,6 +15,10 @@ cmake-build-*/
 # Certs
 *.crt
 *.key
+
+# Environment / secrets
+.env
+.env.*
 
 # Logs
 logs
