@@ -12,6 +12,9 @@ CMakeSettings.json
 CMakeFiles/
 cmake-build-*/
 
+# vcpkg
+vcpkg_installed/
+
 # Certs
 *.crt
 *.key
